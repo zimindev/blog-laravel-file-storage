@@ -1,0 +1,6 @@
+FILESYSTEM_DISK=s3
+AWS_ACCESS_KEY_ID=key
+AWS_SECRET_ACCESS_KEY=secret
+AWS_DEFAULT_REGION=auto
+AWS_BUCKET=shop
+AWS_ENDPOINT=https://account.r2.cloudflarestorage.com

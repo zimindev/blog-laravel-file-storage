@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel File Storage: Uploads, Public Files and S3 | Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://blog.zimin.dev/laravel-file-storage-upload-images-s3/">
+  <style>
+    /* demo page: background, font and form controls */
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font: 1rem/1.5 system-ui, sans-serif; color: #e6edf3; background: #0d1117; }
+    a { color: #79c0ff; }
+    code { padding: 2px 6px; background: #21262d; border-radius: 5px; }
+    button { padding: 11px 20px; font: inherit; color: #fff; background: #1f6feb; border: 0; border-radius: 10px; cursor: pointer; }
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea { padding: 10px 12px; font: inherit; border: 2px solid #484f58; border-radius: 10px; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<label for="code">Change the code and press Run (or Ctrl+Enter)</label>
+<textarea id="code" rows="16" spellcheck="false" autocapitalize="off">&lt;?php
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\{Route, Storage};
+
+Storage::put('notes/first.txt', 'Hello, Storage!');
+Storage::append('notes/first.txt', 'The second line');
+Storage::copy('notes/first.txt', 'notes/copy.txt');
+
+foreach (Storage::files('notes') as $path) {
+    echo $path, ': ', Storage::size($path), " bytes\n";
+}
+echo Storage::get('notes/first.txt'), "\n";
+var_dump(Storage::exists('notes/third.txt'));
+
+// what happens with an uploaded file
+$file = UploadedFile::fake()-&gt;createWithContent('../../my cat.txt', 'meow');
+$path = $file-&gt;store('uploads');
+
+echo "\nThe name from the visitor: ", $file-&gt;getClientOriginalName(), "\n";
+echo 'Our name: ', preg_replace('/\w{34}(?=\.)/', '…', $path), "\n";</textarea>
+<button type="button" id="run">▶ Run</button>
+<span id="status" role="status">A saved result. Run downloads PHP and Laravel (8 MB)</span>
+<pre id="output" tabindex="0">
+notes/copy.txt: 31 bytes
+notes/first.txt: 31 bytes
+Hello, Storage!
+The second line
+bool(false)
+
+The name from the visitor: my cat.txt
+Our name: uploads/bxVWwh….txt
+</pre>
+  <script src="script.js"></script>
+</body>
+</html>
